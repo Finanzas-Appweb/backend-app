@@ -31,6 +31,12 @@ public class Property
     public string Title { get; set; } = null!;
 
     /// <summary>
+    /// Descripción detallada de la propiedad (opcional)
+    /// </summary>
+    [MaxLength(1000)]
+    public string? Description { get; set; }
+
+    /// <summary>
     /// Dirección de la propiedad
     /// </summary>
     [Required]

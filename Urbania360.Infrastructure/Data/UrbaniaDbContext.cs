@@ -149,6 +149,9 @@ public class UrbaniaDbContext : DbContext
         builder.Property(x => x.AnnualRateTea)
                .HasPrecision(6, 4);
 
+        builder.Property(x => x.AnnualRateTna)
+               .HasPrecision(6, 4);
+
         // Índice único en Name
         builder.HasIndex(x => x.Name)
                .IsUnique()
@@ -171,6 +174,10 @@ public class UrbaniaDbContext : DbContext
         builder.HasIndex(x => x.Code)
                .IsUnique()
                .HasDatabaseName("IX_Properties_Code");
+
+        // Description opcional
+        builder.Property(x => x.Description)
+               .HasMaxLength(1000);
 
         // Precision para montos
         builder.Property(x => x.AreaM2)

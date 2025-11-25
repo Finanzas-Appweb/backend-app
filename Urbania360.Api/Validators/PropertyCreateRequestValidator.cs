@@ -18,6 +18,10 @@ public class PropertyCreateRequestValidator : AbstractValidator<PropertyCreateRe
             .NotEmpty().WithMessage("El título es requerido")
             .MaximumLength(200).WithMessage("El título no puede exceder 200 caracteres");
 
+        RuleFor(x => x.Description)
+            .MaximumLength(1000).WithMessage("La descripción no puede exceder 1000 caracteres")
+            .When(x => !string.IsNullOrEmpty(x.Description));
+
         RuleFor(x => x.Address)
             .NotEmpty().WithMessage("La dirección es requerida")
             .MaximumLength(300).WithMessage("La dirección no puede exceder 300 caracteres");

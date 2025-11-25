@@ -80,18 +80,18 @@ public static class AppDbInitializer
 
         await context.UserPreferences.AddRangeAsync(preferences);
 
-        // Crear bancos
+        // Crear bancos con TEA y TNA realistas para Perú
         var banks = new[]
         {
-            new Bank { Name = "BCP", Description = "Banco de Crédito del Perú", AnnualRateTea = 0.0850m, EffectiveFrom = DateTime.UtcNow },
-            new Bank { Name = "Interbank", Description = "Banco Internacional del Perú", AnnualRateTea = 0.0890m, EffectiveFrom = DateTime.UtcNow },
-            new Bank { Name = "Scotiabank", Description = "Scotiabank Perú", AnnualRateTea = 0.0920m, EffectiveFrom = DateTime.UtcNow }
+            new Bank { Name = "BCP", Description = "Banco de Crédito del Perú", AnnualRateTea = 0.0850m, AnnualRateTna = 0.0817m, EffectiveFrom = DateTime.UtcNow },
+            new Bank { Name = "Interbank", Description = "Banco Internacional del Perú", AnnualRateTea = 0.0890m, AnnualRateTna = 0.0854m, EffectiveFrom = DateTime.UtcNow },
+            new Bank { Name = "Scotiabank", Description = "Scotiabank Perú", AnnualRateTea = 0.0920m, AnnualRateTna = 0.0880m, EffectiveFrom = DateTime.UtcNow }
         };
 
         await context.Banks.AddRangeAsync(banks);
         await context.SaveChangesAsync();
 
-        // Crear propiedades demo
+        // Crear propiedades demo con descripciones
         var properties = new[]
         {
             new Property
@@ -99,6 +99,7 @@ public static class AppDbInitializer
                 Id = Guid.NewGuid(),
                 Code = "P0001",
                 Title = "Casa moderna en San Borja",
+                Description = "Hermosa casa de 2 pisos con acabados de primera, 4 dormitorios, 3 baños completos, sala-comedor amplio, cocina equipada, jardín interior, cochera para 2 autos. Zona residencial con parques cercanos y excelente seguridad.",
                 Address = "Av. San Luis 1234",
                 District = "San Borja",
                 Province = "Lima",
@@ -114,6 +115,7 @@ public static class AppDbInitializer
                 Id = Guid.NewGuid(),
                 Code = "P0002",
                 Title = "Departamento en Miraflores",
+                Description = "Moderno departamento con vista al mar, 3 dormitorios, 2 baños, terraza amplia, acabados de lujo. Edificio con áreas comunes, piscina, gimnasio y seguridad 24/7. A pocas cuadras del Malecón y centros comerciales.",
                 Address = "Av. Larco 567",
                 District = "Miraflores",
                 Province = "Lima",
@@ -129,6 +131,7 @@ public static class AppDbInitializer
                 Id = Guid.NewGuid(),
                 Code = "P0003",
                 Title = "Oficina en San Isidro",
+                Description = "Oficina prime en el centro financiero de Lima. Espacio amplio y luminoso ideal para corporativos. Edificio A+ con certificación LEED, lobby ejecutivo, estacionamientos en sótano, sala de reuniones compartida.",
                 Address = "Av. República de Panamá 890",
                 District = "San Isidro",
                 Province = "Lima",
@@ -144,6 +147,7 @@ public static class AppDbInitializer
                 Id = Guid.NewGuid(),
                 Code = "P0004",
                 Title = "Terreno en Pachacamac",
+                Description = "Extenso terreno en zona de expansión urbana, ideal para proyecto inmobiliario o casa de campo. Cuenta con acceso a servicios básicos, cercanía a la Panamericana Sur y vista a las lomas. Documentación saneada.",
                 Address = "Km 25 Panamericana Sur",
                 District = "Pachacamac",
                 Province = "Lima",
