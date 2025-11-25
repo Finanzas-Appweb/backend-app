@@ -48,12 +48,13 @@ public class MappingProfile : Profile
 
         // Bank mappings
         CreateMap<Bank, BankResponse>();
+        CreateMap<Bank, BankSummaryDto>();
 
         // Simulation mappings
         CreateMap<LoanSimulation, SimulationResponse>()
             .ForMember(dest => dest.ClientName, opt => opt.MapFrom(src => $"{src.Client.FirstName} {src.Client.LastName}"))
             .ForMember(dest => dest.PropertyTitle, opt => opt.MapFrom(src => src.Property != null ? src.Property.Title : null))
-            .ForMember(dest => dest.BankName, opt => opt.MapFrom(src => src.Bank != null ? src.Bank.Name : null))
+            .ForMember(dest => dest.Bank, opt => opt.MapFrom(src => src.Bank))
             .ForMember(dest => dest.AmortizationSchedule, opt => opt.MapFrom(src => src.AmortizationItems.OrderBy(a => a.Period)));
 
         CreateMap<LoanSimulation, SimulationSummaryResponse>()

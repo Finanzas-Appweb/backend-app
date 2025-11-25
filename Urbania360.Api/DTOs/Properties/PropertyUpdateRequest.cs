@@ -16,6 +16,12 @@ public class PropertyUpdateRequest
     [StringLength(200, ErrorMessage = "El título no puede exceder 200 caracteres")]
     public string Title { get; set; } = null!;
 
+    /// <summary>
+    /// Descripción detallada de la propiedad (opcional)
+    /// </summary>
+    [StringLength(1000, ErrorMessage = "La descripción no puede exceder 1000 caracteres")]
+    public string? Description { get; set; }
+
     [Required(ErrorMessage = "La dirección es requerida")]
     [StringLength(300, ErrorMessage = "La dirección no puede exceder 300 caracteres")]
     public string Address { get; set; } = null!;

@@ -10,6 +10,7 @@ public class PropertyResponse
     public Guid Id { get; set; }
     public string Code { get; set; } = null!;
     public string Title { get; set; } = null!;
+    public string? Description { get; set; }
     public string Address { get; set; } = null!;
     public string District { get; set; } = null!;
     public string Province { get; set; } = null!;

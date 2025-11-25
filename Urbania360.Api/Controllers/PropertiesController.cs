@@ -151,6 +151,7 @@ public class PropertiesController : ControllerBase
             Id = Guid.NewGuid(),
             Code = request.Code,
             Title = request.Title,
+            Description = request.Description,
             Address = request.Address,
             District = request.District,
             Province = request.Province,
@@ -228,6 +229,7 @@ public class PropertiesController : ControllerBase
         // Actualizar campos
         property.Code = request.Code;
         property.Title = request.Title;
+        property.Description = request.Description;
         property.Address = request.Address;
         property.District = request.District;
         property.Province = request.Province;

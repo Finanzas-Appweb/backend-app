@@ -75,14 +75,34 @@ public class SimulationsController : ControllerBase
         // Normalizar bonusAmount: si no se aplica el bono MiVivienda, forzar a 0
         var bonusAmount = request.ApplyMiViviendaBonus ? request.BonusAmount : 0;
 
+        // Determinar las tasas a usar según si se seleccionó banco o no
+        decimal? teaToUse = request.TEA;
+        decimal? tnaToUse = request.TNA;
+
+        if (bank != null)
+        {
+            // Si hay banco seleccionado, usar las tasas del banco según RateType
+            // (ignorar las tasas manuales del request)
+            if (request.RateType == RateType.TEA)
+            {
+                teaToUse = bank.AnnualRateTea;
+                tnaToUse = null; // No se usa TNA cuando el tipo es TEA
+            }
+            else // RateType.TNA
+            {
+                tnaToUse = bank.AnnualRateTna;
+                teaToUse = null; // No se usa TEA cuando el tipo es TNA
+            }
+        }
+
         // Preparar entrada para el calculador
         var input = new SimulationInput
         {
             Principal = request.Principal,
             Currency = request.Currency,
             RateType = request.RateType,
-            TEA = request.TEA,
-            TNA = request.TNA,
+            TEA = teaToUse,
+            TNA = tnaToUse,
             CapitalizationPerYear = request.CapitalizationPerYear,
             TermMonths = request.TermMonths,
             GraceType = request.GraceType,
@@ -115,8 +135,8 @@ public class SimulationsController : ControllerBase
             Principal = request.Principal,
             Currency = request.Currency,
             RateType = request.RateType,
-            TEA = request.TEA,
-            TNA = request.TNA,
+            TEA = teaToUse,  // Usar la tasa determinada (del banco o manual)
+            TNA = tnaToUse,  // Usar la tasa determinada (del banco o manual)
             CapitalizationPerYear = request.CapitalizationPerYear,
             TermMonths = request.TermMonths,
             GraceType = request.GraceType,

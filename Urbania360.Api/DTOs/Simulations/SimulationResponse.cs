@@ -1,3 +1,4 @@
+using Urbania360.Api.DTOs.Banks;
 using Urbania360.Domain.Enums;
 
 namespace Urbania360.Api.DTOs.Simulations;
@@ -12,8 +13,11 @@ public class SimulationResponse
     public string ClientName { get; set; } = null!;
     public Guid? PropertyId { get; set; }
     public string? PropertyTitle { get; set; }
-    public int? BankId { get; set; }
-    public string? BankName { get; set; }
+    
+    /// <summary>
+    /// Información del banco seleccionado (null si no se seleccionó banco)
+    /// </summary>
+    public BankSummaryDto? Bank { get; set; }
     
     // Parámetros de entrada
     public decimal Principal { get; set; }

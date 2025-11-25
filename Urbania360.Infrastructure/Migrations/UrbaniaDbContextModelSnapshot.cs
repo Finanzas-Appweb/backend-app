@@ -128,6 +128,10 @@ namespace Urbania360.Infrastructure.Migrations
                         .HasPrecision(6, 4)
                         .HasColumnType("decimal(6,4)");
 
+                    b.Property<decimal?>("AnnualRateTna")
+                        .HasPrecision(6, 4)
+                        .HasColumnType("decimal(6,4)");
+
                     b.Property<string>("Description")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
@@ -336,6 +340,10 @@ namespace Urbania360.Infrastructure.Migrations
 
                     b.Property<int>("Currency")
                         .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<string>("District")
                         .IsRequired()
