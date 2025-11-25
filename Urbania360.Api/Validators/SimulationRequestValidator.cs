@@ -23,29 +23,34 @@ public class SimulationRequestValidator : AbstractValidator<SimulationRequest>
         RuleFor(x => x.RateType)
             .IsInEnum().WithMessage("El tipo de tasa no es válido");
 
+        // TEA es requerida solo cuando NO hay banco seleccionado y RateType es TEA
         RuleFor(x => x.TEA)
-            .NotNull().When(x => x.RateType == RateType.TEA)
-            .WithMessage("TEA es requerida cuando el tipo de tasa es TEA")
+            .NotNull().When(x => !x.BankId.HasValue && x.RateType == RateType.TEA)
+            .WithMessage("TEA es requerida cuando el tipo de tasa es TEA y no se selecciona banco")
             .GreaterThan(0).When(x => x.TEA.HasValue)
             .WithMessage("TEA debe ser mayor a cero");
 
+        // TNA debe ser nula cuando RateType es TEA (solo si no hay banco)
         RuleFor(x => x.TNA)
-            .Null().When(x => x.RateType == RateType.TEA)
+            .Null().When(x => !x.BankId.HasValue && x.RateType == RateType.TEA)
             .WithMessage("TNA debe ser nula cuando el tipo de tasa es TEA");
 
+        // TNA es requerida solo cuando NO hay banco seleccionado y RateType es TNA
         RuleFor(x => x.TNA)
-            .NotNull().When(x => x.RateType == RateType.TNA)
-            .WithMessage("TNA es requerida cuando el tipo de tasa es TNA")
+            .NotNull().When(x => !x.BankId.HasValue && x.RateType == RateType.TNA)
+            .WithMessage("TNA es requerida cuando el tipo de tasa es TNA y no se selecciona banco")
             .GreaterThan(0).When(x => x.TNA.HasValue)
             .WithMessage("TNA debe ser mayor a cero");
 
+        // TEA debe ser nula cuando RateType es TNA (solo si no hay banco)
         RuleFor(x => x.TEA)
-            .Null().When(x => x.RateType == RateType.TNA)
+            .Null().When(x => !x.BankId.HasValue && x.RateType == RateType.TNA)
             .WithMessage("TEA debe ser nula cuando el tipo de tasa es TNA");
 
+        // CapitalizationPerYear solo es requerida cuando NO hay banco y RateType es TNA
         RuleFor(x => x.CapitalizationPerYear)
-            .NotNull().When(x => x.RateType == RateType.TNA)
-            .WithMessage("La capitalización por año es requerida cuando el tipo de tasa es TNA")
+            .NotNull().When(x => !x.BankId.HasValue && x.RateType == RateType.TNA)
+            .WithMessage("La capitalización por año es requerida cuando el tipo de tasa es TNA y no se selecciona banco")
             .GreaterThan(0).When(x => x.CapitalizationPerYear.HasValue)
             .WithMessage("La capitalización por año debe ser mayor a cero");
 

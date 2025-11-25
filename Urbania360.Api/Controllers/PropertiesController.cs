@@ -127,7 +127,7 @@ public class PropertiesController : ControllerBase
     /// Crear una nueva propiedad
     /// </summary>
     [HttpPost]
-    [Authorize(Roles = "Admin,Agent")]
+    [Authorize(Roles = "Admin,Agent,User")]
     [ProducesResponseType(typeof(PropertyResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
