@@ -83,10 +83,20 @@ builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
-        policy.WithOrigins(allowedOrigins)
-              .AllowAnyHeader()
-              .AllowAnyMethod()
-              .AllowCredentials();
+        if (allowedOrigins.Length > 0)
+        {
+            policy.WithOrigins(allowedOrigins)
+                  .AllowAnyHeader()
+                  .AllowAnyMethod()
+                  .AllowCredentials();
+        }
+        else
+        {
+            // Permitir cualquier origen en desarrollo/staging si no hay configuración
+            policy.AllowAnyOrigin()
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        }
     });
 });
 
@@ -159,8 +169,11 @@ app.MapGet("/", () => Results.Redirect("/swagger"));
 // CORS
 app.UseCors();
 
-// HTTPS Redirection
-app.UseHttpsRedirection();
+// HTTPS Redirection (solo en desarrollo)
+if (!app.Environment.IsProduction())
+{
+    app.UseHttpsRedirection();
+}
 
 // Authentication & Authorization
 app.UseAuthentication();
