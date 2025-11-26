@@ -230,6 +230,7 @@ public class SimulationsController : ControllerBase
         var query = _context.LoanSimulations
             .Include(s => s.Client)
             .Include(s => s.Property)
+            .Include(s => s.Bank)
             .AsQueryable();
 
         // Si el usuario es User (no Admin ni Agent), solo puede ver simulaciones de sus propios clientes
