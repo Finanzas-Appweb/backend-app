@@ -59,8 +59,17 @@ public class SimulationSummaryResponse
     public Guid Id { get; set; }
     public string ClientName { get; set; } = null!;
     public string? PropertyTitle { get; set; }
+    
+    /// <summary>
+    /// Información del banco seleccionado (null si no se seleccionó banco)
+    /// </summary>
+    public BankSummaryDto? Bank { get; set; }
+    
     public decimal Principal { get; set; }
     public Currency Currency { get; set; }
+    public RateType RateType { get; set; }
+    public decimal? TEA { get; set; }
+    public decimal? TNA { get; set; }
     public int TermMonths { get; set; }
     public decimal TEM { get; set; }
     public decimal MonthlyPayment { get; set; }

@@ -59,7 +59,8 @@ public class MappingProfile : Profile
 
         CreateMap<LoanSimulation, SimulationSummaryResponse>()
             .ForMember(dest => dest.ClientName, opt => opt.MapFrom(src => $"{src.Client.FirstName} {src.Client.LastName}"))
-            .ForMember(dest => dest.PropertyTitle, opt => opt.MapFrom(src => src.Property != null ? src.Property.Title : null));
+            .ForMember(dest => dest.PropertyTitle, opt => opt.MapFrom(src => src.Property != null ? src.Property.Title : null))
+            .ForMember(dest => dest.Bank, opt => opt.MapFrom(src => src.Bank));
 
         // AmortizationItem: usar Period como Id en el DTO (reiniciado por simulación)
         CreateMap<AmortizationItem, AmortizationItemResponse>()

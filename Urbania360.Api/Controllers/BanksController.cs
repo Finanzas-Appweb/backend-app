@@ -81,6 +81,7 @@ public class BanksController : ControllerBase
         {
             Name = request.Name,
             AnnualRateTea = request.AnnualRateTea,
+            AnnualRateTna = request.AnnualRateTna,
             EffectiveFrom = request.EffectiveFrom ?? DateTime.UtcNow
         };
 
@@ -132,6 +133,7 @@ public class BanksController : ControllerBase
 
         bank.Name = request.Name;
         bank.AnnualRateTea = request.AnnualRateTea;
+        bank.AnnualRateTna = request.AnnualRateTna;
         if (request.EffectiveFrom.HasValue)
         {
             bank.EffectiveFrom = request.EffectiveFrom.Value;
